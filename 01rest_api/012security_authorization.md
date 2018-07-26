@@ -1,94 +1,36 @@
-# API Invocation Instruction
-1. All requests based on the Https protocol should set the request header information Content-Type as:'application/json’. 
-2. All input and output data are in JSON format.
-3. Visit Root URL: https://api.coinex.com/v1 
-4. Signature is required for Account API and trading API related interfaces. The signature data is placed in the authorization header of the HTTP header and authorization is the signature result string. No signature is required for market API related interfaces.
-5. Request header information must be declared: User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.71 Safari/537.36
-6. **Request submission frequency: 20 times per second per IP (for Trading and Account API); no limit on Market API**
+#API调用指令
+1.基于Https协议的所有请求都应将请求头信息Content-Type设置为：'application/json'。
+2.所有输入和输出数据均为JSON格式。
+3.访问根URL：https://api.5iquant.org
+4.个人信息API、交易API、资产API相关接口需要登录信息。登录信息数据放在HTTP请求的公共参数中，授权是签名结果字符串。市场API相关接口不需要获取登录信息。
+5.必须声明请求标头信息：Accept-Language:en（英文）或者zh（中文）
+6.访问市场API需携带公共的请求需携带公共的请求参数。详情请查阅公共参数API。
+7. **？请求提交频率：每个IP每秒20次（针对交易和帐户API）;市场API没有限制**
+## /oauth/token
+在登录时需登录[iquant](https://api.5iquant.org/或者https://ex.5iquant.org)并在**账户中获取access\_token
+>access\_token:标记API调用者的登录信息
 
-## Acquireaccess\_id/secret\_key
+**注意:access\_token等同于您的登录信息。为了您的用户信息以及资产安全,我们会每隔12小时刷新一次。access\_token失效后需重新获取验证您的登录信息.
 
-Sign in to [CoinEx](https://www.coinex.com) before invoking API and get Acquire access\_id/secret\_key in **Account** &gt; **API**.
+##生成token的字符串
+请求参数应包含access \ _token，并且所有参数都需要签名。
 
-> access\_id: To mark identity of API invoker 
-> 
-> secret\_key: Key to sign the request parameters 
+#### 1.按字母顺序对所有参数进行排序。
 
+例如。请求的相关参数如下：
 
-**Note: access\_id/secret\_key is equivalent to your account/password. For your asset security, please keep it safe and change it regularly. Once lost, please sign in to CoinEx for reset.**
-
-## Generate String To Sign
-
-Request parameters should include access\_id and all parameters need to be signed.
-
-#### 1. Sort all parameters in alphabetic order.
-
-E.g. Relevant parameters of a request are as follows: 
-
-_POST_:
-```
+POST请求：
 {
-    "access_id": "4DA36FFC61334695A66F8D29020EB589",
-    "market": "BTCBCH",
-    "type" : "buy",
-    "price": "10",
-    "amount": "1.0",
-    "tonce": 1513746038205
-}; 
-```
-
-_GET_:
-```
-access_id=4DA36FFC61334695A66F8D29020EB589&market=BTCBCH&type=buy&price=680&amount=1.0&tonce=1513746038205
-```
-
-
-Sort field names alphabetically as follows:
-
-_POST_:
-```
-{
-    "access_id": "4DA36FFC61334695A66F8D29020EB589",
-    "amount": "1.0",
-    "market": "BTCBCH",
-    "price": "10",
-    "tonce": 1513746038205,
-    "type: "buy"
-}; 
-```
-
-_GET_:
-```
-access_id=4DA36FFC61334695A66F8D29020EB589&amount=1.0&market=BTCBCH&price=680&tonce=1513746038205&type=buy
-```
-
-#### 2. Generate String To Sign
-Use & match the sorted parameters as follows:
-```
-access_id=4DA36FFC61334695A66F8D29020EB589&amount=1.0&market=BTCBCH&price=680&tonce=1513746038205&type=buy
-```
-
-Add secret\_key to the last string to sign, supposing this is a secret_key: B51068CF10B34E7789C374AB932696A05E0A629BE7BFC62F: 
- 
-```
-access_id=4DA36FFC61334695A66F8D29020EB589&amount=1.0&market=BTCBCH&price=680&tonce=1513746038205&type=buy&secret_key=B51068CF10B34E7789C374AB932696A05E0A629BE7BFC62F 
-```
-
-## Use 32-bit MD5 Algorithm Signature
-
-Use MD5 algorithm to encrypt the signature string, convert encrypted result to uppercase, get signature data and put signature data in **HTTP Header - authorization**:
-```
-authorization: C6F0DDA352101C2258F992A277397F4A
-```
-## Support Market List
-   [https://api.coinex.com/v1/market/list](https://api.coinex.com/v1/market/list)  
-
-## Return to Data Structure Description
-```
-# Response
-{
-  "code": 0,       # Refer to code error description.
-  "data": {},      # Return data as list or dictionary.
-  "message": "Ok"  # Code error description.
+  client_id:api-client
+  client_secret:api
+  grant_type:password
+  scope	read:write
+  username:用户账号
+  password:用户密码
 }
-```
+得到：
+{
+  "access_token":"9f6c7ad2-b329-4840-acb7-e6e206ebb0ce",
+  "token_type":"bearer",
+  "scope":"read write"
+}
