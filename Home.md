@@ -1,57 +1,39 @@
-# CoinEx Quantitative Trading API Introduction
+#iquant Quantitative Trading API简介  
 
-Open and simple, CoinEx API makes sure that you can build your own trading tools to achieve a more effective trading strategy. CoinEx API is now available for these features:
-
-### HTTP API Introduction
-* [API Invocation Description (**Must Read**)](012security_authorization)<br>
-* [Code Error Description](013error_code)<br>
-
-**Market API**
-* [Acquire Market List](020market)<br>
-* [Acquire Market Statistics](021ticker)<br>
-* [Acquire Market Depth](022depth)<br>
-* [Acquire Latest Transaction Data](023deals)<br>
-* [Acquire K-Line Data](024kline)<br>
-
-**Account API**
-* [Inquire Account Info](060balance)<br>
-* [Inquire Withdraw List](061get_withdraw_list)<br>
-* [Submit A Withdrawal Order](062submit_withdraw)<br>
-* [Cancel Withdraw](064cancel_withdraw)<br>
-
-**Trading API**
-* [Place Limit Order](031limit_order)<br>
-* [Place Market Order](032market_order)<br>
-* [Place IOC Order](033IOC_order)<br>
-* [Acquire Unexecuted Order List](034pending)<br>
-* [Acquire Executed Order List](036finished)<br>
-* [Acquire Order Status](037order_status)<br>
-* [Acquire Executed Order Detail](0311order_deals)<br>
-* [Acquire User deals](039user_deals)<br>
-* [Cancel Order](035cancel)<br>
-* [Mining Difficulty](0310mining_difficulty)<br>
+开放而简单，iquant API确保您可以构建自己的交易工具，以实现更有效的交易策略。 iquant API现在可用于以下功能：  
 
 
-### WebSocket API Introduction
-* [API Invocation Description (**Must Read**)](041request_description)<br>
-* [Code Error Description](042error_code)<br>
+### HTTP API简介
+* [API调用描述（**必读**）]（012security_authorization）<br>
+* [代码错误说明]（013error_code）<br>
+* [公共参数说明]（公共参数）<br>
+**市场API **
+* [获取市场表中币种对]（市场表中币种对）<br>
+* [获取市场币种信息]（币种信息）<br>
+* [获取市场币种报价信息]（报价信息）<br>
+* [获取市场币种对报价]（币种对报价）<br>
+* [获取最新交易数据]（最新成交）<br>
+* [获取K线数据]（K线图数据）<br>
+* [委托记录]（委托记录）<br>
+**帐户API **
+* [查询登录信息]（token_authorizat）<br>
 
-**System API**
-* [Ping](048ping)<br>
-* [System Time](049time)<br>
-
-**Market API**
-* [Market Status API](053state)<br>
-* [Market Depth API](044depth)<br>
-* [Latest Transaction API](045deals)<br>
-* [K-Line Data API](046kline)<br>
-
-**Trading API**
-* [ID Verification API](050id_verification)<br>
-* [Asset API](051asset)<br>
-* [Order API](052order)<br>
-
+**交易API **
+* [货币对查询下单限制]（货币对查询下单限制）<br>
+* [货币对下单]（下单）<br>
+* [当前成交]（当前成交）<br>
+* [我的历史成交]（我的历史成交）<br>
+* [当前资产]（当前资产）<br>
+* [当前委托]（当前委托）<br>
+* [我的历史委托]（我的历史委托）<br>
+* [我的当前委托]（我的当前委托）<br>
+* [撤销当前订单]（撤单）<br>
+* [币币资产]（币币资产）<br>
+* [查询用户所有账户]（查询用户所有账户）<br>
+* [用户总资产]（用户总资产）<br>
+* [自选信息]（自选信息）<br>
+* [钱包资产]（钱包资产）<br>
 ***
 
-If any problems occur when using API, please contact us: support@coinex.com
+如果使用API​​时出现任何问题，请联系我们：https://api.5iquant.org/或者https://ex.5iquant.org/
 
