@@ -20,6 +20,7 @@
 例如。请求的相关参数如下：
 
 POST请求：
+```
 {
   client_id:api-client
   client_secret:api
@@ -28,9 +29,12 @@ POST请求：
   username:用户账号
   password:用户密码
 }
+```
 得到：
+```
 {
   "access_token":"9f6c7ad2-b329-4840-acb7-e6e206ebb0ce",
   "token_type":"bearer",
   "scope":"read write"
 }
+```
