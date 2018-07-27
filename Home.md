@@ -4,7 +4,7 @@
 
 
 ### HTTP API简介
-* [API调用描述（**必读**）]（012security_authorization）<br>
+* [API调用描述（**必读**）](012security_authorization)<br>
 * [代码错误说明]（013error_code）<br>
 * [公共参数说明]（公共参数）<br>
 **市场API **
