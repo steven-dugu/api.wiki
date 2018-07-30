@@ -1,4 +1,4 @@
-＃获取K线图数据
+# 获取K线图数据
 
 * 请求说明：获取K线图数据  
 
@@ -33,7 +33,7 @@
 * 示例： 
 
 ```
-＃请求
+# 请求
 POST https://api.5iquant.org/api/market/history
 #Request.Body
 {
@@ -43,7 +43,7 @@ POST https://api.5iquant.org/api/market/history
 	"from":"1531238400"
 	"to":"1532102400"
 }
-＃响应
+# 响应
 {
   "s":"ok",
   "seg":["2018-07-11 00:00:00","2018-07-21 00:00:00"],
