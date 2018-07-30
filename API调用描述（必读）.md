@@ -1,4 +1,4 @@
-#API调用指令  
+# API调用指令  
 
 1.基于Https协议的所有请求都应将请求头信息Content-Type设置为：'application/json'。  
 
@@ -23,7 +23,7 @@
 
 **注意:access\_token等同于您的登录信息。为了您的用户信息以及资产安全,我们会每隔12小时刷新一次。access\_token失效后需重新获取验证您的登录信息.  
 
-##生成token的字符串  
+## 生成token的字符串  
 
 请求参数应包含access \ _token，并且所有参数都需要签名。  
 
