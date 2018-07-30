@@ -16,38 +16,9 @@
 
 ## /oauth/token  
 
-在登录时需登录[iquant](https://api.5iquant.org/或者https://ex.5iquant.org)并在**账户中获取access\_token  
+获取token需登录[iquant](https://api.5iquant.org/或者https://ex.5iquant.org)并通过“我的-安全设置-获取token”获取access\_token  
 
 >access\_token:标记API调用者的登录信息  
 
 
-**注意:access\_token等同于您的登录信息。为了您的用户信息以及资产安全,我们会每隔12小时刷新一次。access\_token失效后需重新获取验证您的登录信息.  
-
-## 生成token的字符串  
-
-请求参数应包含access \ _token，并且所有参数都需要签名。  
-
-#### 1.按字母顺序对所有参数进行排序。  
-
-
-例如。请求的相关参数如下：  
-
-POST请求：
-```
-{
-  client_id:api-client
-  client_secret:api
-  grant_type:password
-  scope	read:write
-  username:用户账号
-  password:用户密码
-}
-```
-得到：
-```
-{
-  "access_token":"9f6c7ad2-b329-4840-acb7-e6e206ebb0ce",
-  "token_type":"bearer",
-  "scope":"read write"
-}
-```
+**注意:access\_token等同于您的登录信息。为了您的用户信息以及资产安全。access\_token失效后需重新获取验证您的登录信息.  
